@@ -33,7 +33,7 @@
       padding: 50px;
       text-align: center;
     }
-    .about, .projects, .contact {
+    .about, .skills, .education, .contact {
       background: white;
       margin: 20px auto;
       padding: 30px;
@@ -41,20 +41,21 @@
       border-radius: 8px;
       box-shadow: 0 0 10px rgba(0,0,0,0.1);
     }
-    .projects-list {
+    .skills-list {
       display: flex;
-      justify-content: space-around;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
     }
-    .project {
+    .skill {
       background: #f0f0f0;
-      padding: 20px;
-      margin: 10px;
-      width: 200px;
-      border-radius: 8px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
       transition: 0.3s;
     }
-    .project:hover {
+    .skill:hover {
       background: #ff9800;
       color: white;
     }
@@ -70,11 +71,12 @@
 <body>
 
   <header>
-    <h1>Hi, I'm Aadarsh Chaudhary</h1>
+    <h1 id="greeting">Hi, I'm Aadarsh Chaudhary</h1>
     <p>3rd Year B.Tech Student | Aspiring Software Engineer</p>
     <nav>
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -88,6 +90,26 @@
     </p>
   </section>
 
+  <section id="education" class="education">
+    <h2>Education</h2>
+    <p><strong>Indian Institute of Information Technology, Pune</strong></p>
+    <p>Bachelor of Technology in Computer Science and Engineering</p>
+    <p>Expected Graduation: <strong>2027</strong></p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-list">
+      <div class="skill">C</div>
+      <div class="skill">C++</div>
+      <div class="skill">Python</div>
+      <div class="skill">Java</div>
+      <div class="skill">Machine Learning</div>
+      <div class="skill">SQL</div>
+      <div class="skill">HTML</div>
+      <div class="skill">JavaScript</div>
+    </div>
+  </section>
 
   <section id="contact" class="contact">
     <h2>Contact Me</h2>
@@ -98,8 +120,32 @@
   </section>
 
   <footer>
-    <p>© 2025 Aadarsh Chaudhary | All Rights Reserved</p>
   </footer>
+
+  <script>
+    const greeting = document.getElementById("greeting");
+    const hour = new Date().getHours();
+    let message = "Hi, I'm Aadarsh Chaudhary";
+
+    if (hour < 12) {
+      message = "Good Morning 🌅, I'm Aadarsh Chaudhary";
+    } else if (hour < 18) {
+      message = "Good Afternoon ☀️, I'm Aadarsh Chaudhary";
+    } else {
+      message = "Good Evening 🌙, I'm Aadarsh Chaudhary";
+    }
+    greeting.textContent = message;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href'))
+          .scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
 
 </body>
 </html>
